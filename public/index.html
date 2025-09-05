@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniNote - AI智能记事本</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 背景容器 -->
+    <div class="background-container" id="backgroundContainer"></div>
+    
+    <!-- 主页面 -->
+    <div class="home-container" id="homeContainer">
+        <!-- 顶部标题 -->
+        <div class="home-header">
+            <h1 class="home-title">CogniNote</h1>
+            <!-- 右上角按钮组 -->
+            <div class="header-buttons">
+                <!-- 背景设置 -->
+                <div class="background-settings">
+                    <input type="file" id="backgroundImage" accept="image/*" style="display: none;">
+                    <div class="background-preview" id="backgroundPreview" title="点击更换背景图片">
+                        <i class="fas fa-image"></i>
+                        <span class="preview-text">点击上传背景图片</span>
+                    </div>
+                    <button class="remove-bg-btn" id="removeBgBtn" title="移除背景图片" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <button class="settings-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 中间输入区域 -->
+        <div class="input-section">
+            <div class="input-container">
+                <input type="text" id="quickInput" placeholder="输入内容或与AI对话..." class="quick-input">
+                <button class="voice-btn" id="voiceBtn" title="语音输入">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="ai-chat-btn" id="aiChatBtn" title="AI对话">
+                    <i class="fas fa-robot"></i>
+                </button>
+                <button class="save-btn" id="quickSaveBtn" title="保存">
+                    <i class="fas fa-save"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- AI对话框 -->
+        <div class="ai-chat-modal" id="aiChatModal" style="display: none;">
+            <div class="ai-chat-container">
+                <div class="ai-chat-header">
+                    <h3><i class="fas fa-robot"></i> AI智能助手</h3>
+                    <button class="close-btn" id="closeAiChat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="ai-chat-messages" id="aiChatMessages">
+                    <div class="ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            您好！我是您的AI助手，可以帮您整理思路、回答问题或直接保存内容到记事本。请问有什么可以帮助您的吗？
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="aiChatInput" placeholder="输入消息..." class="ai-input">
+                    <div class="ai-model-selector">
+                        <select id="aiModelDropdown" class="ai-model-select">
+                            <option value="gpt-3.5-turbo">GPT-3.5</option>
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                            <option value="claude-3-haiku">Claude 3 Haiku</option>
+                            <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                            <option value="claude-3-opus">Claude 3 Opus</option>
+                            <option value="moonshot-v1-8k" selected>Kimi (8K)</option>
+                            <option value="moonshot-v1-32k">Kimi (32K)</option>
+                            <option value="moonshot-v1-128k">Kimi (128K)</option>
+                            <option value="local">本地模式</option>
+                        </select>
+                    </div>
+                    <button class="send-message-btn" id="sendAiMessage" title="发送消息">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <button class="save-to-note-btn" id="saveToNote" title="保存对话到记事本">
+                        <i class="fas fa-save"></i>
+                    </button>
+                    <button class="clear-chat-btn" id="clearChatBtn" title="清除对话历史">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 数字时钟模块 -->
+        <div class="clock-section">
+            <div class="clock-container">
+                <div class="digital-clock" id="digitalClock">
+                    <div class="time-display">
+                        <div class="time-unit">
+                            <div class="time-part" id="hours">00</div>
+                            <div class="time-label">时</div>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <div class="time-part" id="minutes">00</div>
+                            <div class="time-label">分</div>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-unit">
+                            <div class="time-part" id="seconds">00</div>
+                            <div class="time-label">秒</div>
+                        </div>
+                    </div>
+                    <div class="date-display" id="dateDisplay">2024年1月1日 星期一</div>
+                    <div class="clock-glow"></div>
+                </div>
+                <button class="clock-style-btn" id="clockStyleBtn" title="选择时钟样式">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 进入记事本按钮 -->
+        <div class="notebook-access">
+            <button class="access-btn" id="accessBtn">
+                <i class="fas fa-book-open"></i>
+                进入查看记事本文件
+            </button>
+        </div>
+        
+        <!-- 待办事项区域 -->
+        <div class="todos-section">
+            <h3 class="todos-title">
+                <i class="fas fa-check-circle"></i>
+                近期待办
+            </h3>
+            <div class="todos-list" id="todosList">
+                <!-- 待办事项将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 完整的记事本界面（隐藏） -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">
+                    <i class="fas fa-brain"></i>
+                    CogniNote
+                </h1>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="home-btn" id="homeBtn" title="返回主页">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <!-- 快速操作 -->
+                <div class="quick-actions">
+                    <button class="btn btn-primary" id="newNoteBtn">
+                        <i class="fas fa-plus"></i>
+                        新建笔记
+                    </button>
+                    <button class="btn btn-secondary" id="newNotebookBtn">
+                        <i class="fas fa-folder-plus"></i>
+                        新建笔记本
+                    </button>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="搜索笔记...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                
+                <!-- 笔记本列表 -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-folder"></i>
+                        笔记本
+                    </h3>
+                    <div class="notebooks-list" id="notebooksList">
+                        <!-- 笔记本列表将在这里动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 标签列表 -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tags"></i>
+                        标签
+                        <button class="btn btn-icon btn-sm" id="newTagBtn" title="新建标签">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </h3>
+                    <div class="tags-list" id="tagsList">
+                        <!-- 标签列表将在这里动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 任务中心 -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tasks"></i>
+                        任务中心
+                        <button class="btn btn-sm" id="newTaskBtn" title="新建任务">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </h3>
+                    <div class="task-summary" id="taskSummary">
+                        <div class="task-count">
+                            <span class="count" id="pendingTasks">0</span>
+                            <span class="label">待完成</span>
+                        </div>
+                        <div class="task-count">
+                            <span class="count" id="completedTasks">0</span>
+                            <span class="label">已完成</span>
+                        </div>
+                    </div>
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="pending">待完成</button>
+                        <button class="filter-btn" data-filter="completed">已完成</button>
+                        <button class="filter-btn" data-filter="overdue">已逾期</button>
+                    </div>
+                    <div class="tasks-list" id="tasksList">
+                        <!-- 任务列表将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 中间笔记列表 -->
+        <div class="notes-panel">
+            <div class="notes-header">
+                <h2 class="panel-title" id="panelTitle">所有笔记</h2>
+                <div class="notes-actions">
+                    <select class="btn btn-select" id="notebookSelect" title="选择笔记本">
+                        <option value="">所有笔记本</option>
+                    </select>
+                    <button class="btn btn-icon" id="chartViewBtn" title="图表视图">
+                        <i class="fas fa-th"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="notes-list" id="notesList">
+                <!-- 笔记列表将在这里动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 右侧编辑器 -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <input type="text" id="noteTitle" placeholder="笔记标题..." class="note-title-input">
+                <div class="note-meta">
+                    <div class="note-options">
+                        <div class="color-picker-container">
+                            <label for="noteColor">颜色:</label>
+                            <input type="color" id="noteColor" value="#ffffff">
+                        </div>
+                        <div class="completed-checkbox-container">
+                            <label for="noteCompleted">
+                                <input type="checkbox" id="noteCompleted">
+                                已完成
+                            </label>
+                        </div>
+                        <div class="due-date-container">
+                            <label for="noteDueDate">截止日期:</label>
+                            <input type="datetime-local" id="noteDueDate" class="due-date-input">
+                        </div>
+                    </div>
+                    <div class="note-info">
+                        <span class="note-date" id="noteDate"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="editor-toolbar">
+                <div class="toolbar-group">
+                    <button class="btn btn-icon" id="boldBtn" title="粗体">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="btn btn-icon" id="italicBtn" title="斜体">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="btn btn-icon" id="underlineBtn" title="下划线">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button class="btn btn-icon" id="h1Btn" title="标题1">
+                        <i class="fas fa-heading"></i>1
+                    </button>
+                    <button class="btn btn-icon" id="h2Btn" title="标题2">
+                        <i class="fas fa-heading"></i>2
+                    </button>
+                    <button class="btn btn-icon" id="h3Btn" title="标题3">
+                        <i class="fas fa-heading"></i>3
+                    </button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button class="btn btn-icon" id="listBtn" title="列表">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="btn btn-icon" id="numberedListBtn" title="有序列表">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                    <button class="btn btn-icon" id="checklistBtn" title="任务列表">
+                        <i class="fas fa-tasks"></i>
+                    </button>
+                </div>
+                
+
+            </div>
+            
+            <div class="editor-body">
+                <div id="note-content" class="note-editor"></div>
+                <div class="markdown-preview" id="markdownPreview"></div>
+            </div>
+            
+            <div class="editor-footer">
+                <div class="tags-container">
+                    <input type="text" id="tagInput" placeholder="添加标签...">
+                    <div class="note-tags" id="noteTags"></div>
+                </div>
+                
+                <div class="editor-actions">
+                    <button class="btn btn-secondary" id="previewBtn">
+                        <i class="fas fa-eye"></i>
+                        预览
+                    </button>
+                    <button class="btn btn-primary" id="saveBtn">
+                        <i class="fas fa-save"></i>
+                        保存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    
+
+
+    <!-- AI设置模态框 -->
+    <div class="ai-settings-modal" id="aiSettingsModal" style="display: none;">
+        <div class="ai-settings-container">
+            <div class="ai-settings-header">
+                <h3><i class="fas fa-robot"></i> AI设置</h3>
+                <button class="close-btn" id="closeAiSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="aiSettingsForm">
+            <div class="ai-settings-body">
+                <div class="ai-settings-section">
+                    <h4>AI模型选择</h4>
+                    <select class="form-select" id="aiModelSelect">
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="gpt-4">GPT-4</option>
+                        <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                        <option value="claude-3-haiku">Claude 3 Haiku</option>
+                        <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                        <option value="claude-3-opus">Claude 3 Opus</option>
+                        <option value="moonshot-v1-8k">Kimi (8K)</option>
+                        <option value="moonshot-v1-32k">Kimi (32K)</option>
+                        <option value="moonshot-v1-128k">Kimi (128K)</option>
+                    </select>
+                    <small class="form-help">选择要使用的AI模型</small>
+                </div>
+                
+                <div class="ai-settings-section">
+                    <h4>API密钥管理</h4>
+                    <div class="api-keys-container">
+                        <div class="api-key-group" data-model="openai">
+                            <label>OpenAI API密钥 (GPT系列):</label>
+                            <input type="password" class="form-input" id="openaiApiKey" placeholder="sk-...">
+                            <small class="form-help">用于GPT-3.5、GPT-4等模型</small>
+                        </div>
+                        <div class="api-key-group" data-model="anthropic">
+                            <label>Anthropic API密钥 (Claude系列):</label>
+                            <input type="password" class="form-input" id="anthropicApiKey" placeholder="sk-ant-...">
+                            <small class="form-help">用于Claude 3系列模型</small>
+                        </div>
+                        <div class="api-key-group" data-model="kimi">
+                            <label>Kimi API密钥 (Kimi系列):</label>
+                            <input type="password" class="form-input" id="kimiApiKey" placeholder="sk-...">
+                            <small class="form-help">用于Kimi-K2模型</small>
+                        </div>
+                        <div class="api-key-group" data-model="local">
+                            <label>本地模式:</label>
+                            <div class="local-mode-info">
+                                <i class="fas fa-info-circle"></i>
+                                <span>本地模式使用内置响应，无需API密钥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-settings-section">
+                    <h4>高级设置</h4>
+                    <label for="aiTemperature">创造性 (Temperature):</label>
+                    <div style="display: flex; align-items: center; margin-top: 8px;">
+                        <input type="range" class="form-range" id="aiTemperature" min="0" max="1" step="0.1" value="0.7">
+                        <span class="range-value" id="temperatureValue">0.7</span>
+                    </div>
+                    <small class="form-help">较高的值会让AI更有创造性，较低的值会让回答更准确</small>
+                    
+                    <label for="aiMaxTokens" style="margin-top: 16px; display: block;">最大回复长度:</label>
+                    <div style="display: flex; align-items: center; margin-top: 8px;">
+                        <input type="range" class="form-range" id="aiMaxTokens" min="100" max="2000" step="100" value="500">
+                        <span class="range-value" id="maxTokensValue">500</span>
+                    </div>
+                    <small class="form-help">控制AI回复的最大长度</small>
+                </div>
+                
+                <div class="ai-settings-section">
+                    <h4>自定义提示词</h4>
+                    <textarea class="form-textarea" id="aiCustomPrompt" placeholder="输入自定义的系统提示词（可选）..."></textarea>
+                    <small class="form-help">自定义AI的行为和回复风格</small>
+                </div>
+            </div>
+            <div class="ai-settings-footer">
+                <button type="button" class="btn btn-secondary" id="aiSettingsCancel">取消</button>
+                <button type="submit" class="btn btn-primary" id="aiSettingsSave">保存设置</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">标题</h3>
+                <button class="btn btn-icon" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 模态框内容 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">取消</button>
+                <button class="btn btn-primary" id="modalConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 上下文菜单 -->
+    <div class="context-menu" id="contextMenu">
+        <!-- 菜单项将动态生成 -->
+    </div>
+    
+    <!-- 加载指示器 -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>AI正在处理中...</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
+    <script src="clock-styles.js"></script>
+    <script src="editor.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

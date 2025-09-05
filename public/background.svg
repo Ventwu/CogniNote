@@ -1,0 +1,114 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sunset-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff9a56;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#feca57;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#ff9ff3;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#54a0ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5f27cd;stop-opacity:1" />
+    </linearGradient>
+    
+    <radialGradient id="sun-gradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fff200;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#ff6b35;stop-opacity:0.9" />
+      <stop offset="70%" style="stop-color:#ff4757;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#ff4757;stop-opacity:0" />
+    </radialGradient>
+    
+    <radialGradient id="cloud-gradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#ffeaa7;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#fab1a0;stop-opacity:0.3" />
+    </radialGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 主背景渐变 -->
+  <rect width="1920" height="1080" fill="url(#sunset-gradient)"/>
+  
+  <!-- 太阳 -->
+  <circle cx="1600" cy="200" r="120" fill="url(#sun-gradient)" filter="url(#glow)">
+    <animate attributeName="r" values="120;130;120" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- 太阳光晕 -->
+  <circle cx="1600" cy="200" r="180" fill="none" stroke="rgba(255,242,0,0.3)" stroke-width="2" opacity="0.6">
+    <animate attributeName="r" values="180;200;180" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.3;0.6" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1600" cy="200" r="220" fill="none" stroke="rgba(255,107,53,0.2)" stroke-width="1" opacity="0.4">
+    <animate attributeName="r" values="220;240;220" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- 云朵 -->
+  <g opacity="0.7">
+    <!-- 云朵1 -->
+    <ellipse cx="300" cy="150" rx="80" ry="40" fill="url(#cloud-gradient)"/>
+    <ellipse cx="250" cy="140" rx="60" ry="35" fill="url(#cloud-gradient)"/>
+    <ellipse cx="350" cy="145" rx="70" ry="38" fill="url(#cloud-gradient)"/>
+    
+    <!-- 云朵2 -->
+    <ellipse cx="800" cy="100" rx="90" ry="45" fill="url(#cloud-gradient)"/>
+    <ellipse cx="750" cy="90" rx="65" ry="40" fill="url(#cloud-gradient)"/>
+    <ellipse cx="850" cy="95" rx="75" ry="42" fill="url(#cloud-gradient)"/>
+    
+    <!-- 云朵3 -->
+    <ellipse cx="1200" cy="120" rx="70" ry="35" fill="url(#cloud-gradient)"/>
+    <ellipse cx="1160" cy="115" rx="50" ry="30" fill="url(#cloud-gradient)"/>
+    <ellipse cx="1240" cy="118" rx="60" ry="32" fill="url(#cloud-gradient)"/>
+  </g>
+  
+  <!-- 远山剪影 -->
+  <path d="M0,600 Q200,550 400,580 T800,560 Q1000,540 1200,570 T1600,550 Q1800,530 1920,560 L1920,1080 L0,1080 Z" 
+        fill="rgba(95,39,205,0.3)" opacity="0.6"/>
+  
+  <!-- 中景山脉 -->
+  <path d="M0,700 Q300,650 600,680 T1200,660 Q1500,640 1920,670 L1920,1080 L0,1080 Z" 
+        fill="rgba(95,39,205,0.4)" opacity="0.7"/>
+  
+  <!-- 前景山脉 -->
+  <path d="M0,800 Q400,750 800,780 T1600,760 Q1800,740 1920,770 L1920,1080 L0,1080 Z" 
+        fill="rgba(95,39,205,0.6)" opacity="0.8"/>
+  
+  <!-- 飞鸟剪影 -->
+  <g opacity="0.4">
+    <path d="M500,300 Q510,295 520,300 Q510,305 500,300" fill="#2d3436">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 100,-20; 200,-10" dur="15s" repeatCount="indefinite"/>
+    </path>
+    <path d="M480,320 Q490,315 500,320 Q490,325 480,320" fill="#2d3436">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 120,-15; 240,-5" dur="18s" repeatCount="indefinite"/>
+    </path>
+    <path d="M520,310 Q530,305 540,310 Q530,315 520,310" fill="#2d3436">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 80,-25; 160,-15" dur="12s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- 星星点缀 -->
+  <g opacity="0.3">
+    <circle cx="200" cy="80" r="1.5" fill="white">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="60" r="1" fill="white">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1000" cy="70" r="1.2" fill="white">
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- 光线效果 -->
+  <g opacity="0.2">
+    <path d="M1600,200 L1500,100 L1505,105 L1600,200 Z" fill="rgba(255,242,0,0.3)"/>
+    <path d="M1600,200 L1700,120 L1695,125 L1600,200 Z" fill="rgba(255,242,0,0.3)"/>
+    <path d="M1600,200 L1550,80 L1555,85 L1600,200 Z" fill="rgba(255,242,0,0.3)"/>
+    <path d="M1600,200 L1650,90 L1645,95 L1600,200 Z" fill="rgba(255,242,0,0.3)"/>
+  </g>
+</svg>
